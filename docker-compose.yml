@@ -1,0 +1,29 @@
+services:
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --maxmemory 512mb --maxmemory-policy allkeys-lru
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: defai
+      POSTGRES_PASSWORD: defai
+      POSTGRES_DB: defai
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./migrations/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql
+
+  tracker:
+    build: .
+    depends_on:
+      - redis
+      - postgres
+    env_file:
+      - .env
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+  pg_data:

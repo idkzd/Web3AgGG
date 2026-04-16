@@ -1,0 +1,33 @@
+# Core async
+aiohttp==3.9.5
+websockets==10.4
+httpx[http2]==0.27.0
+
+# Blockchain - EVM
+web3==7.0.0
+evmole==0.5.1
+
+# Blockchain - Solana
+solana==0.34.0
+solders==0.21.0
+anchorpy==0.20.1
+
+# Data
+redis[hiredis]==5.0.7
+sqlalchemy[asyncio]==2.0.30
+asyncpg==0.29.0
+orjson==3.10.5
+pydantic==2.7.4
+pydantic-settings==2.3.4
+
+# Social / Parsing
+playwright==1.44.0
+tweepy==4.14.0
+
+# Scheduling & Logging
+apscheduler==3.10.4
+structlog==24.2.0
+
+# Utils
+python-dotenv==1.0.1
+tenacity==8.4.1
